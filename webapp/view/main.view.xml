@@ -61,13 +61,12 @@
                     </sfb:controlConfiguration>
                 </sfb:SmartFilterBar>
                 <!-- 查询结果 -->
-                <table:Table
-                    id="idSalesOrderTable"
-                    rows="{result>/results}"
-                    selectionMode="None"
-                    width="100%"
-                    class="sapUiMediumMarginTop"
-                >
+            <table:Table
+                id="idSalesOrderTable"
+                rows="{result>/SalesOrderDelivery}"
+                selectionMode="None"
+                width="100%"
+                class="sapUiMediumMarginTop">
                     <table:rowMode>
                         <rowmodes:Fixed
                             id="idSalesOrderFixed"

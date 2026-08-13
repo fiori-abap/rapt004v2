@@ -1,11 +1,7 @@
 sap.ui.define([
-    "sap/ui/core/mvc/Controller",
-    "sap/ui/model/json/JSONModel",
-    "sap/m/MessageBox"
+    "sap/ui/core/mvc/Controller"
 ], function (
-    Controller,
-    JSONModel,
-    MessageBox
+    Controller
 ) {
     "use strict";
 
@@ -14,58 +10,37 @@ sap.ui.define([
         {
 
             onInit: function () {
-                const oResultModel = new JSONModel({
-                    results: []
-                });
-
-                this.getView().setModel(oResultModel, "result");
-            },
-
-            onSmartFilterBarSearch: function () {
 
                 const oODataModel =
                     this.getOwnerComponent().getModel();
 
-                const oResultModel =
-                    this.getView().getModel("result");
+                // 同一个 OData V2 Model 再取一个 result 别名
+                // 这样 XML 里现有的 result>xxx 不需要全部重写
+                this.getView().setModel(
+                    oODataModel,
+                    "result"
+                );
+            },
+
+            onSmartFilterBarSearch: function () {
 
                 const oSmartFilterBar =
                     this.byId("idSalesOrderSmartFilterBar");
 
+                const oTable =
+                    this.byId("idSalesOrderTable");
+
                 const aFilters =
                     oSmartFilterBar.getFilters();
 
-                this.getView().setBusy(true);
+                const oBinding =
+                    oTable.getBinding("rows");
 
-                oODataModel.read("/SalesOrderDelivery", {
+                if (oBinding) {
+                    oBinding.filter(aFilters);
+                }
+            }
 
-                    filters: aFilters,
-
-                    success: function (oData) {
-
-                        oResultModel.setProperty(
-                            "/results",
-                            oData.results
-                        );
-
-                        this.getView().setBusy(false);
-
-                    }.bind(this),
-
-                    error: function (oError) {
-
-                        this.getView().setBusy(false);
-
-                        MessageBox.error(
-                            "查询失败，请确认后台 OData Service。"
-                        );
-
-                        console.error(oError);
-
-                    }.bind(this)
-
-                });
-            },
         }
     );
 });
