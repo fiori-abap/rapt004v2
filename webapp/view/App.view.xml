@@ -1,0 +1,10 @@
+<mvc:View
+    controllerName="com.sap.rapt004v2.rapt004v2.controller.App"
+    displayBlock="true"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <App id="idMainApp">
+    </App>
+
+</mvc:View>
