@@ -1,13 +1,9 @@
 sap.ui.define([
     "sap/ui/core/mvc/Controller",
-    "sap/ui/model/Filter",
-    "sap/ui/model/FilterOperator",
     "sap/ui/model/json/JSONModel",
     "sap/m/MessageBox"
 ], function (
     Controller,
-    Filter,
-    FilterOperator,
     JSONModel,
     MessageBox
 ) {
